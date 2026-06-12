@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────
-   Kumarakom — Vembanad Ivory palette
-   Warm ivory cream + ink near-black + oxidised brass + single teal accent.
-   Reference register: Aman.com · COMO · Oberoi · Sotheby's International Realty.
+   Kumarakom — Vembanad Forest palette
+   Deep forest green + gold + cream, Aman/Rosewood execution: dark green
+   doing 60–70% of the work, gold as a sparing accent, cream body type.
+   Reference register: Aman · Rosewood · Sotheby's International Realty.
    ─────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Warm dark foundations */
-  --ink:         #1A1614;        /* primary dark background */
-  --char:        #2A2520;        /* secondary dark / card on dark */
-  --graphite:    #3D352E;        /* warm body type on light bg */
-  --graphite-light: #6F6256;     /* muted text on light bg */
-  --taupe:       #A89580;        /* muted text on dark / sage replacement */
+  /* Deep forest foundations */
+  --ink:         #0E1A14;        /* deepest forest — primary dark ground */
+  --char:        #16271D;        /* forest, lifted — cards on dark */
+  --graphite:    #2D4A35;        /* moss */
+  --graphite-light: #6B8F71;     /* sage */
+  --taupe:       #93B29A;        /* muted sage-green — meta text on dark */
 
-  /* Warm light foundations */
-  --ivory:       #F2EBDE;        /* primary light background */
-  --silk:        #E4D9C3;        /* secondary light — slightly deeper */
-  --ivory-pure:  #FAF7F2;        /* highest contrast — type on dark */
+  /* Cream foundations */
+  --ivory:       #F5F0E8;        /* cream — primary type on dark */
+  --silk:        #16271D;        /* secondary ground — forest */
+  --ivory-pure:  #FAF7F2;        /* highest contrast — type / button text */
 
-  /* Warm metallics */
-  --brass:       #8A6A3B;        /* primary accent — oxidised brass */
-  --brass-light: #B8895A;        /* secondary accent — warmer brass */
-  --brass-glow:  #D4A876;        /* highlight tint on hover */
+  /* Gold metallics */
+  --brass:       #C9A96E;        /* primary accent — gold */
+  --brass-light: #E8D5B0;        /* secondary accent — light gold */
+  --brass-glow:  #E8D5B0;        /* highlight tint on hover */
 
-  /* Single jewel — Vembanad backwater teal */
-  --teal:        #2C4F4A;
+  /* Sage jewel */
+  --teal:        #6B8F71;
 
-  /* Tone-relative bindings (default = ink) — overridden by .tone-* */
+  /* Tone-relative bindings (default = deepest forest) — overridden by .tone-* */
   --bg:          var(--ink);
-  --bg-card:     rgba(58, 50, 44, 0.32);
-  --bg-card-deep:rgba(20, 16, 14, 0.55);
+  --bg-card:     rgba(45, 74, 53, 0.30);
+  --bg-card-deep:rgba(8, 16, 12, 0.55);
   --on-bg:       var(--ivory);
-  --on-bg-muted: rgba(242, 235, 222, 0.78);
-  --on-bg-soft:  rgba(242, 235, 222, 0.55);
-  --rule:        rgba(242, 235, 222, 0.14);
-  --rule-strong: rgba(242, 235, 222, 0.26);
+  --on-bg-muted: rgba(245, 240, 232, 0.78);
+  --on-bg-soft:  rgba(245, 240, 232, 0.52);
+  --rule:        rgba(245, 240, 232, 0.14);
+  --rule-strong: rgba(245, 240, 232, 0.24);
   --accent:      var(--brass-light);
   --accent-deep: var(--brass);
 
@@ -43,95 +44,13 @@
   --font-sans:    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Light section tone — ivory cream */
+/* Section tone — forest (mid) */
 .tone-ivory {
-  background: var(--ivory);
-  --bg: var(--ivory);
-  --bg-card: rgba(228, 217, 195, 0.55);
-  --bg-card-deep: rgba(228, 217, 195, 0.85);
-  --on-bg: var(--ink);
-  --on-bg-muted: var(--graphite);
-  --on-bg-soft: var(--graphite-light);
-  --rule: rgba(26, 22, 20, 0.10);
-  --rule-strong: rgba(26, 22, 20, 0.22);
-  --accent: var(--brass);
-  --accent-deep: #6E5026;
-}
-
-/* Light section tone — raw silk (deeper than ivory) */
-.tone-silk {
-  background: var(--silk);
-  --bg: var(--silk);
-  --bg-card: rgba(242, 235, 222, 0.55);
-  --bg-card-deep: rgba(242, 235, 222, 0.90);
-  --on-bg: var(--ink);
-  --on-bg-muted: var(--graphite);
-  --on-bg-soft: var(--graphite-light);
-  --rule: rgba(26, 22, 20, 0.12);
-  --rule-strong: rgba(26, 22, 20, 0.24);
-  --accent: var(--brass);
-  --accent-deep: #6E5026;
-}
-
-/* Dark section tone — warm ink (default; here for explicitness) */
-.tone-ink {
-  background: var(--ink);
-  --bg: var(--ink);
-  --bg-card: rgba(58, 50, 44, 0.32);
-  --bg-card-deep: rgba(20, 16, 14, 0.55);
-  --on-bg: var(--ivory);
-  --on-bg-muted: rgba(242, 235, 222, 0.78);
-  --on-bg-soft: rgba(242, 235, 222, 0.55);
-  --rule: rgba(242, 235, 222, 0.14);
-  --rule-strong: rgba(242, 235, 222, 0.26);
-  --accent: var(--brass-light);
-  --accent-deep: var(--brass);
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   ALTERNATE PALETTE — "Vembanad Forest" (the client's original brief)
-   Deep forest green + gold + cream, executed Aman/Rosewood-style:
-   dark green doing 60–70% of the work, gold as a sparing accent, cream
-   body. Scoped to .theme-forest only — the default Vembanad Ivory scheme
-   is untouched. Served at the /green route for side-by-side comparison.
-   Client tokens: forest #0E1A14·#1A2E22·#2D4A35 · gold #C9A96E/#E8D5B0
-   · sage #6B8F71 · cream #F5F0E8/#FAF7F2
-   ════════════════════════════════════════════════════════════════════ */
-.theme-forest {
-  /* Foundation tokens remapped to the client's forest/gold/cream brief */
-  --ink:            #0E1A14;   /* deepest forest — primary dark ground */
-  --char:           #16271D;   /* forest, slightly lifted (cards on dark) */
-  --graphite:       #2D4A35;   /* moss */
-  --graphite-light: #6B8F71;   /* sage */
-  --taupe:          #93B29A;   /* muted sage-green — meta text on dark green */
-  --ivory:          #F5F0E8;   /* cream — primary type on dark */
-  --silk:           #16271D;   /* secondary ground (now also dark green) */
-  --ivory-pure:     #FAF7F2;   /* highest-contrast type / button text */
-  --brass:          #C9A96E;   /* the client's gold */
-  --brass-light:    #E8D5B0;   /* gold-light */
-  --brass-glow:     #E8D5B0;
-  --teal:           #6B8F71;   /* repurposed to sage on this scheme */
-
-  --bg: var(--ink);
-  --on-bg: var(--ivory);
-  --on-bg-muted: rgba(245, 240, 232, 0.78);
-  --on-bg-soft: rgba(245, 240, 232, 0.52);
-  --rule: rgba(245, 240, 232, 0.14);
-  --rule-strong: rgba(245, 240, 232, 0.24);
-  --accent: var(--brass-light);
-  --accent-deep: var(--brass);
-
-  background: var(--ink);
-  color: var(--ivory);
-}
-
-/* All section tones collapse to deep-green grounds (Aman = mostly dark) */
-.theme-forest .tone-ivory {
   background: #1A2E22;
   --bg: #1A2E22;
   --bg-card: rgba(45, 74, 53, 0.42);
   --bg-card-deep: rgba(14, 26, 20, 0.55);
-  --on-bg: #F5F0E8;
+  --on-bg: var(--ivory);
   --on-bg-muted: rgba(245, 240, 232, 0.80);
   --on-bg-soft: rgba(245, 240, 232, 0.55);
   --rule: rgba(245, 240, 232, 0.14);
@@ -139,12 +58,14 @@
   --accent: var(--brass-light);
   --accent-deep: var(--brass);
 }
-.theme-forest .tone-silk {
+
+/* Section tone — forest (deep) */
+.tone-silk {
   background: #16271D;
   --bg: #16271D;
   --bg-card: rgba(45, 74, 53, 0.38);
   --bg-card-deep: rgba(14, 26, 20, 0.60);
-  --on-bg: #F5F0E8;
+  --on-bg: var(--ivory);
   --on-bg-muted: rgba(245, 240, 232, 0.78);
   --on-bg-soft: rgba(245, 240, 232, 0.52);
   --rule: rgba(245, 240, 232, 0.13);
@@ -152,12 +73,14 @@
   --accent: var(--brass-light);
   --accent-deep: var(--brass);
 }
-.theme-forest .tone-ink {
+
+/* Section tone — deepest forest */
+.tone-ink {
   background: #0E1A14;
   --bg: #0E1A14;
   --bg-card: rgba(45, 74, 53, 0.30);
   --bg-card-deep: rgba(8, 16, 12, 0.60);
-  --on-bg: #F5F0E8;
+  --on-bg: var(--ivory);
   --on-bg-muted: rgba(245, 240, 232, 0.78);
   --on-bg-soft: rgba(245, 240, 232, 0.52);
   --rule: rgba(245, 240, 232, 0.13);
@@ -167,7 +90,7 @@
 }
 
 /* Theme bindings — preserve familiar Tailwind class names but reassign values
-   so `bg-deep` etc. produces the new warm palette without component churn. */
+   so `bg-deep` etc. resolve to the forest palette without component churn. */
 @theme inline {
   --color-deep:        var(--ink);
   --color-forest:      var(--char);
